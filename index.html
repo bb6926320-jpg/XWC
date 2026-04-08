@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مفاجأة لبراء</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #0f2027;
+            background: linear-gradient(to right, #2c5364, #203a43, #0f2027);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: white;
+            text-align: center;
+        }
+
+        /* الزر الرئيسي */
+        #start-btn {
+            padding: 20px 50px;
+            font-size: 26px;
+            cursor: pointer;
+            background: #e91e63;
+            border: none;
+            color: white;
+            border-radius: 50px;
+            box-shadow: 0 0 20px rgba(233, 30, 99, 0.5);
+            transition: 0.3s;
+        }
+
+        #start-btn:hover { transform: scale(1.1); background: #ff4081; }
+
+        /* العد التنازلي */
+        #countdown {
+            display: none;
+            font-size: 120px;
+            font-weight: bold;
+            color: #ffcc00;
+        }
+
+        /* شاشة الاحتفال */
+        #celebration {
+            display: none;
+            animation: fadeIn 1.5s ease-in-out;
+        }
+
+        h1 { font-size: 3rem; margin-bottom: 10px; color: #ffcc00; }
+        .msg { font-size: 1.5rem; margin-bottom: 30px; }
+
+        /* صندوق العرض الخاص */
+        #offer-box {
+            display: none;
+            margin-top: 20px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid #ffcc00;
+            border-radius: 15px;
+            animation: bounce 1s infinite alternate;
+        }
+
+        .offer-btns button {
+            padding: 10px 30px;
+            margin: 10px;
+            font-size: 18px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        .btn-yes { background: #4caf50; color: white; }
+        .btn-no { background: #f44336; color: white; }
+
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-10px); } }
+
+        /* القصاصات الملونة */
+        .confetti {
+            position: absolute; width: 10px; height: 10px; top: -10px;
+            animation: fall linear forwards;
+        }
+        @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+    </style>
+</head>
+<body>
+
+    <button id="start-btn" onclick="initiate()">ابدأ عندما تكون جاهزاً</button>
+
+    <div id="countdown">3</div>
+
+    <div id="celebration">
+        <h1>أخي براء الغالي ❤️</h1>
+        <p class="msg">كل يوم وأنت السند والروح الجميلة في حياتنا!</p>
+
+        <div id="offer-box">
+            <h3>🎁 مفاجأة خاصة لك 🎁</h3>
+            <p>بمناسبة هذا اليوم الجميل.. هل تريد 100 متابع؟</p>
+            <div class="offer-btns">
+                <button class="btn-yes" onclick="answer('يا بطل! سيتم التنسيق معك قريباً 😉')">نعم بالتأكيد!</button>
+                <button class="btn-no" onclick="answer('لا بأس، يكفينا متابعتك لقلوبنا! ❤️')">لا، شكراً</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function initiate() {
+            document.getElementById('start-btn').style.display = 'none';
+            const countdownEl = document.getElementById('countdown');
+            countdownEl.style.display = 'block';
+            
+            let count = 3;
+            let timer = setInterval(() => {
+                count--;
+                if (count > 0) {
+                    countdownEl.innerText = count;
+                } else {
+                    clearInterval(timer);
+                    showCelebration();
+                }
+            }, 1000);
+        }
+
+        function showCelebration() {
+            document.getElementById('countdown').style.display = 'none';
+            document.getElementById('celebration').style.display = 'block';
+            
+            // تشغيل القصاصات
+            for (let i = 0; i < 100; i++) {
+                createConfetti();
+            }
+
+            // إظهار عرض المتابعين بعد 3 ثواني من الاحتفال
+            setTimeout(() => {
+                document.getElementById('offer-box').style.display = 'block';
+            }, 3000);
+        }
+
+        function createConfetti() {
+            const confetti = document.createElement('div');
+            confetti.classList.add('confetti');
+            confetti.style.left = Math.random() * 100 + 'vw';
+            confetti.style.backgroundColor = ['#ffcc00', '#ff5e5e', '#5eff7d', '#5e96ff'][Math.floor(Math.random() * 4)];
+            confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            document.body.appendChild(confetti);
+            setTimeout(() => { confetti.remove(); }, 5000);
+        }
+
+        function answer(msg) {
+            alert(msg);
+        }
+    </script>
+</body>
+</html>
